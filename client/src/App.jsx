@@ -3,7 +3,9 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import ComingSoon from "./pages/ComingSoon";
 import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./layouts/DashboardLayout";
 
 function App() {
   return (
@@ -12,12 +14,30 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
+      {/* Sirf citizen */}
       <Route element={<ProtectedRoute roles={["citizen"]} />}>
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route element={<DashboardLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/report" element={<ComingSoon title="Report an Issue" />} />
+          <Route path="/complaints" element={<ComingSoon title="My Complaints" />} />
+        </Route>
       </Route>
 
+      {/* Sirf staff */}
       <Route element={<ProtectedRoute roles={["staff"]} />}>
-        <Route path="/staff" element={<Dashboard />} />
+        <Route element={<DashboardLayout />}>
+          <Route path="/staff" element={<Dashboard />} />
+          <Route path="/staff/complaints" element={<ComingSoon title="Manage Complaints" />} />
+          <Route path="/staff/analytics" element={<ComingSoon title="Analytics Dashboard" />} />
+        </Route>
+      </Route>
+
+      {/* Dono roles */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<DashboardLayout />}>
+          <Route path="/map" element={<ComingSoon title="Civic Issues Map" />} />
+          <Route path="/profile" element={<ComingSoon title="Profile & Settings" />} />
+        </Route>
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

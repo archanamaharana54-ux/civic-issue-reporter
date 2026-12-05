@@ -3,6 +3,7 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import CitizenDashboard from "./pages/CitizenDashboard";
 import ComingSoon from "./pages/ComingSoon";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -17,7 +18,7 @@ function App() {
       {/* Sirf citizen */}
       <Route element={<ProtectedRoute roles={["citizen"]} />}>
         <Route element={<DashboardLayout />}>
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/dashboard" element={<CitizenDashboard />} />
           <Route path="/report" element={<ComingSoon title="Report an Issue" />} />
           <Route path="/complaints" element={<ComingSoon title="My Complaints" />} />
         </Route>

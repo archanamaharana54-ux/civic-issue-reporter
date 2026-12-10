@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import CitizenDashboard from "./pages/CitizenDashboard";
+import ReportIssue from "./pages/ReportIssue";
 import ComingSoon from "./pages/ComingSoon";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -19,7 +20,7 @@ function App() {
       <Route element={<ProtectedRoute roles={["citizen"]} />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<CitizenDashboard />} />
-          <Route path="/report" element={<ComingSoon title="Report an Issue" />} />
+          <Route path="/report" element={<ReportIssue />} />
           <Route path="/complaints" element={<ComingSoon title="My Complaints" />} />
         </Route>
       </Route>

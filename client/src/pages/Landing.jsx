@@ -49,39 +49,47 @@ export default function Landing() {
   const dashboardPath = user?.role === "staff" ? "/staff" : "/dashboard";
 
   return (
-    <div id="top" className="bg-page">
-      {/* HERO */}
+    <div id="top" className="bg-page p-3 sm:p-5">
+      {/* HERO CARD */}
       <div
-        className="relative overflow-hidden pb-28"
+        className="relative overflow-hidden rounded-3xl"
         style={{
           background:
-            "linear-gradient(180deg, #0b2a5b 0%, #14468f 55%, #2a78d0 100%)",
+            "linear-gradient(115deg, #0b2a5b 0%, #12407f 40%, #2a78d0 75%, #5aa6ea 100%)",
         }}
       >
-        <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        {/* badal */}
+        <div className="absolute right-16 top-28 h-10 w-32 rounded-full bg-white/25 blur-md" />
+        <div className="absolute right-48 top-48 h-8 w-24 rounded-full bg-white/20 blur-md" />
+
+        {/* NAVBAR: logo left, links + login ek hi line mein right */}
+        <header className="relative z-10 flex items-center justify-between px-6 py-5 sm:px-10">
           <Logo />
-          <nav className="hidden items-center gap-8 text-sm text-white/90 md:flex">
-            <a href="#top" className="hover:text-white">Home</a>
-            <a href="#about" className="hover:text-white">About</a>
-            <a href="#features" className="hover:text-white">Features</a>
-            <a href="#contact" className="hover:text-white">Contact</a>
-          </nav>
-          <Link
-            to={user ? dashboardPath : "/login"}
-            className="rounded-lg bg-white px-5 py-2 text-sm font-semibold text-navy-900 hover:bg-blue-50"
-          >
-            {user ? "Dashboard" : "Login"}
-          </Link>
+          <div className="flex items-center gap-6 sm:gap-8">
+            <nav className="hidden items-center gap-7 text-sm text-white/90 md:flex">
+              <a href="#top" className="hover:text-white">Home</a>
+              <a href="#about" className="hover:text-white">About</a>
+              <a href="#features" className="hover:text-white">Features</a>
+              <a href="#contact" className="hover:text-white">Contact</a>
+            </nav>
+            <Link
+              to={user ? dashboardPath : "/login"}
+              className="rounded-lg bg-white px-5 py-2 text-sm font-semibold text-navy-900 hover:bg-blue-50"
+            >
+              {user ? "Dashboard" : "Login"}
+            </Link>
+          </div>
         </header>
 
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-8 lg:grid-cols-2">
+        {/* HERO */}
+        <section className="relative z-10 grid items-center gap-8 px-6 pt-6 sm:px-10 lg:grid-cols-2">
           <div className="text-white">
             <h1 className="text-5xl font-bold leading-tight sm:text-6xl">
               Report. Track.
               <br />
               <span className="text-teal-300">Resolve.</span>
             </h1>
-            <p className="mt-4 text-xl font-medium">
+            <p className="mt-5 text-xl font-semibold">
               A Smarter City, A Cleaner Tomorrow
             </p>
             <p className="mt-4 max-w-md text-blue-100">
@@ -104,8 +112,8 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="relative mx-auto h-[420px] w-full max-w-md">
-            <p className="absolute right-0 top-0 z-10 -rotate-6 font-serif text-2xl italic text-white/90">
+          <div className="relative mx-auto h-[440px] w-full max-w-md">
+            <p className="absolute right-2 top-0 z-10 -rotate-6 font-serif text-2xl italic text-white/90">
               Together
               <br />
               for a Better City
@@ -116,22 +124,22 @@ export default function Landing() {
             <PhoneMockup className="absolute bottom-6 left-1/2 w-44 -translate-x-1/2 sm:w-52" />
           </div>
         </section>
-      </div>
 
-      {/* STATS CARD (hero ke upar thoda overlap) */}
-      <div className="relative z-10 mx-auto -mt-14 max-w-3xl px-6">
-        <div className="grid grid-cols-3 divide-x divide-slate-100 rounded-2xl bg-white p-5 shadow-card">
-          {STATS.map(({ icon: Icon, value, label, tone }) => (
-            <div key={label} className="flex items-center justify-center gap-3 px-2">
-              <div className={`flex h-11 w-11 items-center justify-center rounded-full ${tone}`}>
-                <Icon className="h-5 w-5" />
+        {/* STATS CARD (hero ke andar, neeche left) */}
+        <div className="relative z-10 px-6 pb-8 pt-2 sm:px-10">
+          <div className="grid max-w-xl grid-cols-3 divide-x divide-slate-100 rounded-2xl bg-white p-4 shadow-card">
+            {STATS.map(({ icon: Icon, value, label, tone }) => (
+              <div key={label} className="flex items-center justify-center gap-3 px-2">
+                <div className={`flex h-11 w-11 items-center justify-center rounded-full ${tone}`}>
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-navy-900">{value}</div>
+                  <div className="text-sm text-slate-500">{label}</div>
+                </div>
               </div>
-              <div>
-                <div className="text-xl font-bold text-navy-900">{value}</div>
-                <div className="text-sm text-slate-500">{label}</div>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
@@ -162,7 +170,10 @@ export default function Landing() {
       </section>
 
       {/* FOOTER */}
-      <footer id="contact" className="bg-navy-900 py-8 text-center text-sm text-blue-100">
+      <footer
+        id="contact"
+        className="flex flex-col items-center rounded-3xl bg-navy-900 py-8 text-center text-sm text-blue-100"
+      >
         <Logo />
         <p className="mt-4">Civic Issue Reporter, a full-stack project. Report. Track. Resolve.</p>
       </footer>

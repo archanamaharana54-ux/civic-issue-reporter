@@ -5,6 +5,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import CitizenDashboard from "./pages/CitizenDashboard";
 import ReportIssue from "./pages/ReportIssue";
+import MyComplaints from "./pages/MyComplaints";
+import ComplaintDetails from "./pages/ComplaintDetails";
 import ComingSoon from "./pages/ComingSoon";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
@@ -21,7 +23,8 @@ function App() {
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<CitizenDashboard />} />
           <Route path="/report" element={<ReportIssue />} />
-          <Route path="/complaints" element={<ComingSoon title="My Complaints" />} />
+          <Route path="/complaints" element={<MyComplaints />} />
+          <Route path="/complaints/:id" element={<ComplaintDetails />} />
         </Route>
       </Route>
 

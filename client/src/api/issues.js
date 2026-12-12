@@ -12,3 +12,15 @@ export async function createIssue(payload) {
   const { data } = await api.post("/issues", payload);
   return data;
 }
+
+// { count, issues }
+export async function getMyIssues() {
+  const { data } = await api.get("/issues/my");
+  return data;
+}
+
+// Ek issue ki poori detail
+export async function getIssue(id) {
+  const { data } = await api.get(`/issues/${id}`);
+  return data.issue;
+}

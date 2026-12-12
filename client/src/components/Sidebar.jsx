@@ -40,7 +40,6 @@ export default function Sidebar({ open, onClose }) {
 
   return (
     <>
-      {/* Mobile par peeche ka dhundhla parda */}
       {open && (
         <div
           className="fixed inset-0 z-30 bg-black/40 lg:hidden"
@@ -66,7 +65,7 @@ export default function Sidebar({ open, onClose }) {
             <NavLink
               key={to + label}
               to={to}
-              end
+              end={to === "/dashboard" || to === "/staff"}
               onClick={onClose}
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
